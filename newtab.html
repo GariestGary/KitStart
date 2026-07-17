@@ -9,14 +9,6 @@
   </head>
   <body>
     <main class="page">
-      <header class="header">
-        <h1>Мои ярлыки</h1>
-        <button class="primary-button" id="open-add-dialog" type="button">
-          <span aria-hidden="true">＋</span>
-          Добавить сайт
-        </button>
-      </header>
-
       <section aria-labelledby="shortcuts-title">
         <h2 class="visually-hidden" id="shortcuts-title">Ярлыки сайтов</h2>
         <div class="shortcut-grid" id="shortcut-grid"></div>
@@ -25,6 +17,112 @@
         </p>
       </section>
     </main>
+
+    <div class="corner-controls corner-controls--top-left">
+      <nav class="corner-actions" aria-label="Действия со страницей">
+        <button class="corner-action edit-mode-button" type="button" aria-label="Редактировать" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+            <path class="icon-tint" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action add-site-button" type="button" aria-label="Добавить сайт">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+            <path class="icon-tint" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action" type="button" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+            <path class="icon-tint" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="corner-controls corner-controls--top-right">
+      <nav class="corner-actions" aria-label="Действия со страницей">
+        <button class="corner-action edit-mode-button" type="button" aria-label="Редактировать" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+            <path class="icon-tint" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action add-site-button" type="button" aria-label="Добавить сайт">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+            <path class="icon-tint" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action" type="button" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+            <path class="icon-tint" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="corner-controls corner-controls--bottom-left">
+      <nav class="corner-actions" aria-label="Действия со страницей">
+        <button class="corner-action edit-mode-button" type="button" aria-label="Редактировать" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+            <path class="icon-tint" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action add-site-button" type="button" aria-label="Добавить сайт">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+            <path class="icon-tint" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action" type="button" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+            <path class="icon-tint" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="corner-controls corner-controls--bottom-right">
+      <nav class="corner-actions" aria-label="Действия со страницей">
+        <button class="corner-action edit-mode-button" type="button" aria-label="Редактировать" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+            <path class="icon-tint" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.96 1.96 3.75 3.75 2.13-1.79Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action add-site-button" type="button" aria-label="Добавить сайт">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+            <path class="icon-tint" d="M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5V3Z"></path>
+          </svg>
+        </button>
+        <button class="corner-action" type="button" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-negative" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+            <path class="icon-tint" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.2 7.2 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.23.4.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="folder-overlay" id="folder-overlay" hidden>
+      <section class="folder-panel" role="dialog" aria-modal="true" aria-label="Папка">
+        <input
+          class="folder-name"
+          id="folder-name"
+          type="text"
+          maxlength="40"
+          aria-label="Название папки"
+          readonly
+        >
+        <div class="shortcut-grid folder-grid" id="folder-grid"></div>
+      </section>
+    </div>
 
     <dialog class="dialog" id="add-dialog">
       <form class="dialog-form" id="add-form">
@@ -68,15 +166,32 @@
     </dialog>
 
     <template id="shortcut-template">
-      <article class="shortcut" draggable="true">
-        <a class="shortcut-link">
-          <span class="shortcut-icon-wrap">
-            <img class="shortcut-icon" alt="" width="40" height="40">
-            <span class="shortcut-fallback" aria-hidden="true"></span>
-          </span>
-          <span class="shortcut-title"></span>
-        </a>
+      <article class="shortcut" draggable="false">
+        <a class="shortcut-link" draggable="false"></a>
+        <div class="shortcut-visual" aria-hidden="true">
+          <div class="shortcut-graphic">
+            <span class="shortcut-icon-wrap">
+              <img class="shortcut-icon" alt="" width="40" height="40">
+              <span class="shortcut-fallback" aria-hidden="true"></span>
+            </span>
+            <span class="shortcut-title"></span>
+          </div>
+        </div>
         <button class="shortcut-remove" type="button" aria-label="Удалить ярлык">×</button>
+      </article>
+    </template>
+
+    <template id="folder-template">
+      <article class="shortcut folder-shortcut" draggable="false">
+        <button class="shortcut-link folder-open-button" type="button"></button>
+        <div class="shortcut-visual" aria-hidden="true">
+          <div class="shortcut-graphic">
+            <span class="folder-icon">
+              <span class="folder-preview"></span>
+            </span>
+            <span class="shortcut-title"></span>
+          </div>
+        </div>
       </article>
     </template>
 

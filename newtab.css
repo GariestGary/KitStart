@@ -13,6 +13,12 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background-color: #241c28;
+  background-image: url("background.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 button,
@@ -30,30 +36,14 @@ button {
   padding: 48px 0;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 36px;
-}
-
-h1,
 h2,
 p {
   margin-top: 0;
 }
 
-h1 {
-  margin-bottom: 0;
-  font-size: 28px;
-  font-weight: 650;
-}
-
 .primary-button,
 .secondary-button,
-.icon-button,
-.shortcut-remove {
+.icon-button {
   border: 0;
   border-radius: 8px;
 }
@@ -83,36 +73,63 @@ h1 {
 .shortcut {
   position: relative;
   min-width: 0;
-  border: 1px solid #e1e4e8;
-  border-radius: 12px;
-  background: #fff;
-  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
-}
-
-.shortcut:hover {
-  border-color: #c4c9d1;
-  box-shadow: 0 4px 14px rgb(20 30 50 / 8%);
-}
-
-.shortcut.dragging {
-  opacity: 0.45;
-}
-
-.shortcut.drag-over {
-  border-color: #2563eb;
-  transform: translateY(-2px);
+  min-height: 118px;
 }
 
 .shortcut-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+}
+
+.shortcut-link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.shortcut-visual {
   display: flex;
   min-height: 118px;
   padding: 20px 12px 14px;
   align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  pointer-events: none;
+}
+
+.shortcut-graphic {
+  display: flex;
+  width: 100%;
+  align-items: center;
   flex-direction: column;
   gap: 12px;
-  color: inherit;
-  text-align: center;
-  text-decoration: none;
+  transform-origin: 50% 50%;
+  transition: transform 140ms ease;
+}
+
+.shortcut:hover .shortcut-graphic {
+  transform: translateY(-2px);
+}
+
+.shortcut.folder-drop-target .shortcut-graphic {
+  transform: scale(1.08);
+}
+
+.shortcut.dragging {
+  z-index: 20;
+  cursor: grabbing;
+  will-change: translate;
+}
+
+.shortcut.drag-placeholder {
+  visibility: hidden;
 }
 
 .shortcut-icon-wrap {
@@ -150,6 +167,116 @@ h1 {
   display: grid;
 }
 
+.folder-icon {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+  transform-origin: 50% 50%;
+}
+
+.folder-icon::before,
+.folder-icon::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  content: "";
+}
+
+.folder-icon::before {
+  background: #fff;
+}
+
+.folder-icon::after {
+  background: rgb(255 255 255 / 12%);
+}
+
+.folder-preview {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.folder-preview-item {
+  position: absolute;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+}
+
+.folder-preview-item img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.folder-preview-item img[hidden] {
+  display: none;
+}
+
+.folder-preview-fallback {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  place-items: center;
+  color: #fff;
+  background: #64748b;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.folder-preview-fallback.visible {
+  display: grid;
+}
+
+.folder-preview--2 .folder-preview-item:nth-child(1) {
+  top: 17px;
+  left: 8px;
+}
+
+.folder-preview--2 .folder-preview-item:nth-child(2) {
+  top: 17px;
+  right: 8px;
+}
+
+.folder-preview--3 .folder-preview-item:nth-child(1) {
+  top: 7px;
+  left: 17px;
+}
+
+.folder-preview--3 .folder-preview-item:nth-child(2) {
+  bottom: 7px;
+  left: 8px;
+}
+
+.folder-preview--3 .folder-preview-item:nth-child(3) {
+  right: 8px;
+  bottom: 7px;
+}
+
+.folder-preview--4 .folder-preview-item:nth-child(1) {
+  top: 8px;
+  left: 8px;
+}
+
+.folder-preview--4 .folder-preview-item:nth-child(2) {
+  top: 8px;
+  right: 8px;
+}
+
+.folder-preview--4 .folder-preview-item:nth-child(3) {
+  bottom: 8px;
+  left: 8px;
+}
+
+.folder-preview--4 .folder-preview-item:nth-child(4) {
+  right: 8px;
+  bottom: 8px;
+}
+
 .shortcut-title {
   display: -webkit-box;
   max-width: 100%;
@@ -163,33 +290,238 @@ h1 {
 
 .shortcut-remove {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  z-index: 2;
+  top: 8px;
+  left: calc(50% + 9px);
   display: grid;
-  width: 26px;
-  height: 26px;
-  padding: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
   place-items: center;
-  color: #67707d;
-  background: transparent;
-  font-size: 20px;
+  color: #fff;
+  background: #4b5563;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+  font-size: 18px;
+  line-height: 1;
   opacity: 0;
+  pointer-events: none;
+  transform: scale(0.65);
+  transition: opacity 120ms ease, transform 120ms ease;
 }
 
-.shortcut:hover .shortcut-remove,
-.shortcut-remove:focus-visible {
+.edit-mode .shortcut-remove {
   opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
 }
 
-.shortcut-remove:hover {
-  color: #b42318;
-  background: #feeceb;
+.edit-mode .shortcut {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.edit-mode .shortcut:hover .shortcut-graphic {
+  transform: none;
+}
+
+.edit-mode .shortcut.folder-drop-target .shortcut-graphic {
+  transform: scale(1.08);
+}
+
+.edit-mode .shortcut-icon-wrap {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.edit-mode .folder-icon {
+  will-change: transform;
+}
+
+.edit-mode .shortcut.dragging .shortcut-icon-wrap {
+  transform: none;
 }
 
 .empty-state {
   padding: 56px 20px;
   color: #6b7280;
   text-align: center;
+}
+
+.folder-overlay {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  padding: 80px 24px;
+  place-items: center;
+  background: rgb(15 23 42 / 18%);
+  backdrop-filter: blur(8px);
+}
+
+.folder-overlay[hidden] {
+  display: none;
+}
+
+.folder-panel {
+  width: min(620px, 100%);
+  min-height: 360px;
+  padding: 30px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 72%);
+  box-shadow: 0 24px 70px rgb(15 23 42 / 24%);
+  backdrop-filter: blur(28px);
+}
+
+.folder-name {
+  display: block;
+  width: min(320px, 100%);
+  margin: 0 auto 30px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font-size: 20px;
+  font-weight: 650;
+  text-align: center;
+  box-shadow: none;
+}
+
+.folder-name:read-only {
+  cursor: default;
+}
+
+.folder-name:not(:read-only):focus {
+  background: rgb(255 255 255 / 55%);
+  box-shadow: 0 0 0 2px rgb(37 99 235 / 30%);
+}
+
+.folder-grid {
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+}
+
+.drag-avatar {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  will-change: left, top, transform;
+}
+
+.drag-avatar .shortcut-visual {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+.corner-controls {
+  position: fixed;
+  z-index: 10;
+  width: 190px;
+  height: 94px;
+  pointer-events: auto;
+}
+
+.corner-controls--top-left {
+  top: 0;
+  left: 0;
+}
+
+.corner-controls--top-right {
+  top: 0;
+  right: 0;
+}
+
+.corner-controls--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.corner-controls--bottom-right {
+  right: 0;
+  bottom: 0;
+}
+
+.corner-actions {
+  position: absolute;
+  display: flex;
+  gap: 7px;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.corner-controls--top-left .corner-actions {
+  top: 14px;
+  left: 14px;
+}
+
+.corner-controls--top-right .corner-actions {
+  top: 14px;
+  right: 14px;
+}
+
+.corner-controls--bottom-left .corner-actions {
+  bottom: 14px;
+  left: 14px;
+}
+
+.corner-controls--bottom-right .corner-actions {
+  right: 14px;
+  bottom: 14px;
+}
+
+.corner-controls:hover .corner-actions,
+.corner-controls:focus-within .corner-actions {
+  opacity: 0.9;
+  visibility: visible;
+}
+
+.corner-action {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border: 0;
+  border-radius: 0;
+  place-items: center;
+  color: inherit;
+  background: transparent;
+  opacity: 0.78;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.corner-action:hover,
+.corner-action:focus-visible {
+  opacity: 1;
+  transform: scale(1.08);
+  outline: none;
+}
+
+.corner-action[aria-pressed="true"] {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.corner-action svg {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+}
+
+.corner-action .icon-negative {
+  fill: #fff;
+}
+
+.corner-action .icon-tint {
+  fill: rgb(255 255 255 / 12%);
 }
 
 .dialog {
@@ -292,15 +624,19 @@ input:focus {
     color-scheme: dark;
   }
 
-  .shortcut,
   .dialog,
-  input {
+  input,
+  .folder-panel {
     border-color: #343840;
     background: #22252a;
   }
 
-  .shortcut:hover {
-    border-color: #505762;
+  .folder-overlay {
+    background: rgb(0 0 0 / 24%);
+  }
+
+  .folder-name:not(:read-only):focus {
+    background: rgb(255 255 255 / 9%);
   }
 
   .secondary-button,
@@ -309,12 +645,8 @@ input:focus {
   }
 
   .shortcut-remove {
-    color: #aeb5c0;
-  }
-
-  .shortcut-remove:hover {
-    color: #ffb4ab;
-    background: #5b2424;
+    color: #17191d;
+    background: #edf0f5;
   }
 }
 
@@ -324,13 +656,16 @@ input:focus {
     padding-top: 28px;
   }
 
-  .header {
-    align-items: flex-start;
-    flex-direction: column;
-    margin-bottom: 28px;
-  }
-
   .shortcut-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .folder-overlay {
+    padding: 48px 14px;
+  }
+
+  .folder-panel {
+    min-height: 320px;
+    padding: 24px 16px;
   }
 }
