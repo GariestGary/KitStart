@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Мои ярлыки",
+  "version": "0.1.0",
+  "description": "Простая стартовая страница с сеткой пользовательских ярлыков.",
+  "permissions": [
+    "storage",
+    "favicon"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

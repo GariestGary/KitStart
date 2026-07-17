@@ -1,0 +1,17 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Local dependencies and build output
+node_modules/
+dist/
+*.zip
+
+# Logs
+*.log

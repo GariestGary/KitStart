@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Мои ярлыки</title>
+    <link rel="stylesheet" href="newtab.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Мои ярлыки</h1>
+        <button class="primary-button" id="open-add-dialog" type="button">
+          <span aria-hidden="true">＋</span>
+          Добавить сайт
+        </button>
+      </header>
+
+      <section aria-labelledby="shortcuts-title">
+        <h2 class="visually-hidden" id="shortcuts-title">Ярлыки сайтов</h2>
+        <div class="shortcut-grid" id="shortcut-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>
+          Ярлыков пока нет. Добавьте первый сайт.
+        </p>
+      </section>
+    </main>
+
+    <dialog class="dialog" id="add-dialog">
+      <form class="dialog-form" id="add-form">
+        <div class="dialog-heading">
+          <h2>Новый ярлык</h2>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Закрыть">×</button>
+        </div>
+
+        <label>
+          Адрес сайта
+          <input
+            id="site-url"
+            name="url"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            placeholder="example.com"
+            required
+          >
+        </label>
+
+        <label>
+          Название
+          <input
+            id="site-title"
+            name="title"
+            type="text"
+            autocomplete="off"
+            maxlength="60"
+            placeholder="Можно оставить пустым"
+          >
+        </label>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-add" type="button">Отмена</button>
+          <button class="primary-button" type="submit">Добавить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="shortcut-template">
+      <article class="shortcut" draggable="true">
+        <a class="shortcut-link">
+          <span class="shortcut-icon-wrap">
+            <img class="shortcut-icon" alt="" width="40" height="40">
+            <span class="shortcut-fallback" aria-hidden="true"></span>
+          </span>
+          <span class="shortcut-title"></span>
+        </a>
+        <button class="shortcut-remove" type="button" aria-label="Удалить ярлык">×</button>
+      </article>
+    </template>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>
