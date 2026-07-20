@@ -345,9 +345,104 @@ p {
 }
 
 .empty-state {
-  padding: 56px 20px;
-  color: #6b7280;
+  display: grid;
+  width: min(420px, 100%);
+  margin: min(24vh, 180px) auto 0;
+  padding: 34px 32px 32px;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 28px;
+  place-items: center;
+  color: #20242b;
+  background: rgb(255 255 255 / 74%);
+  box-shadow:
+    0 24px 64px rgb(15 23 42 / 20%),
+    inset 0 1px 0 rgb(255 255 255 / 68%);
   text-align: center;
+  backdrop-filter: blur(24px) saturate(135%);
+  animation: empty-state-appear 320ms ease-out both;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state-icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 20px;
+  border-radius: 22px;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #7c3aed, #4f46e5);
+  box-shadow: 0 12px 28px rgb(79 70 229 / 34%);
+}
+
+.empty-state-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.empty-state p {
+  margin: 0 0 24px;
+  color: #606775;
+  font-size: 15px;
+}
+
+.empty-state-button {
+  display: inline-flex;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 15px;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  box-shadow: 0 10px 24px rgb(79 70 229 / 30%);
+  font-weight: 650;
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.empty-state-button svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.empty-state-button:hover {
+  box-shadow: 0 14px 30px rgb(79 70 229 / 38%);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.empty-state-button:active {
+  box-shadow: 0 6px 16px rgb(79 70 229 / 28%);
+  transform: translateY(0);
+}
+
+.empty-state-button:focus-visible {
+  outline: 3px solid rgb(255 255 255 / 90%);
+  outline-offset: 3px;
+}
+
+@keyframes empty-state-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .folder-overlay {

@@ -12,9 +12,21 @@
       <section aria-labelledby="shortcuts-title">
         <h2 class="visually-hidden" id="shortcuts-title">Ярлыки сайтов</h2>
         <div class="shortcut-grid" id="shortcut-grid"></div>
-        <p class="empty-state" id="empty-state" hidden>
-          Ярлыков пока нет. Добавьте первый сайт.
-        </p>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"></path>
+            </svg>
+          </span>
+          <h3>Добавьте первый ярлык</h3>
+          <p>Любимый сайт всегда будет под рукой.</p>
+          <button class="empty-state-button add-site-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"></path>
+            </svg>
+            Добавить ярлык
+          </button>
+        </div>
       </section>
     </main>
 
